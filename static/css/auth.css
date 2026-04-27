@@ -1,0 +1,6 @@
+.auth-body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FBF7F0 0%, #F4ECDD 100%);padding:2rem 1rem}
+.auth-card{background:#fff;width:100%;max-width:420px;padding:2rem 1.8rem;border-radius:18px;border:1px solid #e6dcc8;box-shadow:0 30px 80px -30px rgba(60,40,20,.35)}
+.auth-brand{margin:0 auto 1.2rem;justify-content:center}
+.auth-card h1{font-family:'Playfair Display',serif;color:#3E2A1F;margin:.4rem 0 1rem}
+.auth-links{display:flex;justify-content:space-between;margin-top:1rem;font-size:.9rem}
+.auth-links a{color:#9B722A}

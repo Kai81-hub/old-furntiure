@@ -1,0 +1,32 @@
+{% extends "base_admin.html" %}
+{% block heading %}Order {{ order.code }}{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <div>
+    <h3>Customer</h3>
+    <p>{{ order.customer_name }} · {{ order.customer_phone }}<br/>{{ order.customer_email or '' }}</p>
+    <p>{{ order.address_line or '' }}<br/>{{ order.city }}, {{ order.state }} {{ order.pincode or '' }}</p>
+    <p>Source: {{ order.source }} · Created {{ order.created_at.strftime('%d %b %Y %H:%M') }}</p>
+    <h3>Items</h3>
+    <table class="data">
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+      <tbody>
+      {% for it in order.items %}
+        <tr><td>{{ it.product_name }}</td><td>{{ it.qty }}</td><td>₹{{ '{:,.0f}'.format(it.unit_price) }}</td><td>₹{{ '{:,.0f}'.format(it.line_total) }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p><strong>Total: ₹{{ '{:,.0f}'.format(order.total or 0) }}</strong></p>
+  </div>
+  <div>
+    <h3>Update status</h3>
+    <form method="post" class="form">
+      {{ form.hidden_tag() }}
+      <label>Status {{ form.status(class_="input") }}</label>
+      <label>DTDC tracking {{ form.courier_tracking(class_="input") }}</label>
+      <label>Internal notes {{ form.notes(class_="input", rows=4) }}</label>
+      {{ form.submit(class_="btn btn-primary") }}
+    </form>
+  </div>
+</div>
+{% endblock %}

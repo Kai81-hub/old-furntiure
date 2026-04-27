@@ -1,0 +1,14 @@
+{% extends "base_admin.html" %}
+{% block heading %}Settings{% endblock %}
+{% block content %}
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>WhatsApp number {{ form.whatsapp_number(class_="input") }}</label>
+  <label>Phone {{ form.phone_number(class_="input") }}</label>
+  <label>Email {{ form.email_address(class_="input") }}</label>
+  <label>Address {{ form.address(class_="input", rows=3) }}</label>
+  <label>Hours {{ form.hours(class_="input") }}</label>
+  <label>Map URL {{ form.map_url(class_="input") }}</label>
+  {{ form.submit(class_="btn btn-primary") }}
+</form>
+{% endblock %}

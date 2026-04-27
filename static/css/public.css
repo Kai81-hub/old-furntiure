@@ -1,0 +1,4 @@
+/* Public-only refinements live here. Most styles share base.css. */
+.section.narrative h1{margin-top:1rem}
+.section.narrative ul{padding-left:1.2rem}
+.section.narrative li{margin:.3rem 0;color:var(--walnut-2)}

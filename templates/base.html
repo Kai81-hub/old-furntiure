@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3E2A1F" />
+  <title>{% block title %}{{ BRAND_NAME }} — Premium Furniture in {{ BRAND_CITY }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}SLA (Sri Lalith Ambika) — premium handcrafted furniture showroom in Visakhapatnam. Sofas, beds, dining tables, wardrobes. Local delivery in Vizag.{% endblock %}" />
+  <link rel="canonical" href="{{ request.url }}" />
+  <meta property="og:title" content="{{ self.title() }}" />
+  <meta property="og:description" content="{{ self.description() }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ request.url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/public.css') }}" />
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml" />
+  {% block head_extra %}{% endblock %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FurnitureStore",
+    "name": "{{ BRAND_NAME }}",
+    "address": { "@type": "PostalAddress", "addressLocality": "{{ BRAND_CITY }}", "addressRegion": "Andhra Pradesh", "addressCountry": "IN" },
+    "url": "{{ request.url_root }}",
+    "telephone": "{{ settings.phone_number or '' }}"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{{ url_for('public.home') }}">
+        <span class="brand-mark">SLA</span>
+        <span class="brand-text">Sri Lalith Ambika</span>
+      </a>
+      <nav class="nav-links">
+        <a href="{{ url_for('public.home') }}">Home</a>
+        <a href="{{ url_for('public.products') }}">Products</a>
+        <a href="{{ url_for('public.about') }}">About</a>
+        <a href="{{ url_for('public.delivery') }}">Delivery</a>
+        <a href="{{ url_for('public.contact') }}">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        {% if current_user.is_authenticated %}
+          {% if current_user.is_staff %}<a class="btn btn-ghost" href="{{ url_for('admin.dashboard') }}">Admin</a>{% endif %}
+          <a class="btn btn-ghost" href="{{ url_for('account.orders') }}">My Orders</a>
+          <a class="btn btn-ghost" href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Sign in</a>
+          <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+      </div>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack container">
+        {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>{{ BRAND_NAME }}</h4>
+        <p>{{ settings.address or 'Visakhapatnam, Andhra Pradesh, India' }}</p>
+        <p>{{ settings.hours or 'Mon–Sat 10:00 AM – 8:30 PM' }}</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="{{ url_for('public.products') }}">Catalog</a>
+        <a href="{{ url_for('public.delivery') }}">Delivery & Returns</a>
+        <a href="{{ url_for('public.contact') }}">Contact</a>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <p>📞 {{ settings.phone_number or '+91 XXXXX XXXXX' }}</p>
+        <p>✉ {{ settings.email_address or 'hello@sla-furniture.com' }}</p>
+      </div>
+    </div>
+    <div class="container copyright">© {{ 2026 }} SLA — Sri Lalith Ambika. All rights reserved.</div>
+  </footer>
+
+  {% if settings.whatsapp_number %}
+    <a class="wa-fab" target="_blank" rel="noopener"
+       href="https://wa.me/{{ settings.whatsapp_number|replace('+','')|replace(' ','') }}?text=Hello%20SLA"
+       aria-label="Chat on WhatsApp">💬</a>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

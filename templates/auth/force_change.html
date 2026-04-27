@@ -1,0 +1,12 @@
+{% extends "base_auth.html" %}
+{% block content %}
+<h1>Change your password</h1>
+<p class="muted">For security, please update the temporary password before continuing.</p>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>Current password {{ form.current_password(class_="input") }}</label>
+  <label>New password {{ form.password(class_="input") }}</label>
+  <label>Confirm {{ form.confirm(class_="input") }}</label>
+  {{ form.submit(class_="btn btn-primary block") }}
+</form>
+{% endblock %}

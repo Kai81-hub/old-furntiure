@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container section">
+  <h1>My Orders</h1>
+  {% if not orders %}<p>No orders yet. <a href="{{ url_for('public.products') }}">Browse the catalog →</a></p>{% endif %}
+  <table class="data">
+    <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td>{{ o.code }}</td>
+        <td>{{ o.created_at.strftime('%d %b %Y') }}</td>
+        <td><span class="pill">{{ o.status }}</span></td>
+        <td>₹{{ '{:,.0f}'.format(o.total or 0) }}</td>
+        <td><a href="{{ url_for('account.order_detail', code=o.code) }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

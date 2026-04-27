@@ -1,0 +1,13 @@
+{% extends "base_admin.html" %}
+{% block heading %}{{ 'Edit' if cat else 'New' }} category{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="form">
+  {{ form.hidden_tag() }}
+  <label>Name {{ form.name(class_="input") }}</label>
+  <label>Description {{ form.description(class_="input", rows=4) }}</label>
+  <label>Image {{ form.image(class_="input") }}</label>
+  <label class="row">{{ form.is_active() }} Active</label>
+  {{ form.submit(class_="btn btn-primary") }}
+  <a class="btn btn-ghost" href="{{ url_for('admin.categories') }}">Cancel</a>
+</form>
+{% endblock %}

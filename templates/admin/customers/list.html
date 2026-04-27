@@ -1,0 +1,14 @@
+{% extends "base_admin.html" %}
+{% block heading %}Customers{% endblock %}
+{% block content %}
+<table class="data">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last login</th></tr></thead>
+  <tbody>
+  {% for u in items %}
+    <tr><td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.phone or '—' }}</td>
+        <td>{{ u.created_at.strftime('%d %b %Y') }}</td>
+        <td>{{ u.last_login_at.strftime('%d %b %Y') if u.last_login_at else '—' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

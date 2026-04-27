@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Contact · {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<section class="container section narrative">
+  <h1>Contact SLA</h1>
+  <div class="contact-grid">
+    <div>
+      <p><strong>Address:</strong><br/>{{ settings.address }}</p>
+      <p><strong>Phone:</strong> <a href="tel:{{ settings.phone_number }}">{{ settings.phone_number }}</a></p>
+      <p><strong>Email:</strong> <a href="mailto:{{ settings.email_address }}">{{ settings.email_address }}</a></p>
+      <p><strong>Hours:</strong> {{ settings.hours }}</p>
+      {% if settings.map_url %}<p><a href="{{ settings.map_url }}" target="_blank" rel="noopener">View on Google Maps →</a></p>{% endif %}
+    </div>
+    <form method="post" class="form">
+      {{ form.hidden_tag() }}
+      <label>Name {{ form.name(class_="input") }}</label>
+      <label>Phone {{ form.phone(class_="input") }}</label>
+      <label>Email {{ form.email(class_="input") }}</label>
+      <label>Message {{ form.message(class_="input", rows=5) }}</label>
+      {{ form.submit(class_="btn btn-primary") }}
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base_auth.html" %}
+{% block content %}
+<h1>Reset password</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>Email {{ form.email(class_="input") }}</label>
+  {{ form.submit(class_="btn btn-primary block") }}
+</form>
+{% if token_link %}
+  <p class="muted small">Demo mode: open this link to reset →<br/><a href="{{ token_link }}">{{ token_link }}</a></p>
+{% endif %}
+{% endblock %}

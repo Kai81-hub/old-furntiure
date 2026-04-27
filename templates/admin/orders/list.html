@@ -1,0 +1,25 @@
+{% extends "base_admin.html" %}
+{% block heading %}Orders{% endblock %}
+{% block content %}
+<form method="get" class="filters">
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for s in statuses %}<option value="{{ s }}" {% if s==status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">Filter</button>
+</form>
+<table class="data">
+  <thead><tr><th>Code</th><th>Customer</th><th>Phone</th><th>Status</th><th>Total</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+  {% for o in items %}
+    <tr>
+      <td>{{ o.code }}</td><td>{{ o.customer_name }}</td><td>{{ o.customer_phone }}</td>
+      <td><span class="pill">{{ o.status }}</span></td>
+      <td>₹{{ '{:,.0f}'.format(o.total or 0) }}</td>
+      <td>{{ o.created_at.strftime('%d %b %H:%M') }}</td>
+      <td><a href="{{ url_for('admin.order_detail', oid=o.id) }}">Open</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

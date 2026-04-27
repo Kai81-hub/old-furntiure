@@ -1,0 +1,18 @@
+{% extends "base_admin.html" %}
+{% block heading %}Return Requests{% endblock %}
+{% block content %}
+<table class="data">
+  <thead><tr><th>ID</th><th>Order</th><th>Status</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+  {% for r in items %}
+    <tr>
+      <td>#{{ r.id }}</td>
+      <td>{{ r.order.code if r.order else '—' }}</td>
+      <td><span class="pill">{{ r.status }}</span></td>
+      <td>{{ r.created_at.strftime('%d %b %H:%M') }}</td>
+      <td><a href="{{ url_for('admin.return_detail', rid=r.id) }}">Open</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

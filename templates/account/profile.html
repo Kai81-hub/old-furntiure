@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container section narrative">
+  <h1>My Profile</h1>
+  <p><strong>Name:</strong> {{ current_user.full_name }}</p>
+  <p><strong>Email:</strong> {{ current_user.email }}</p>
+  <p><strong>Phone:</strong> {{ current_user.phone or '—' }}</p>
+  <p><strong>Member since:</strong> {{ current_user.created_at.strftime('%d %b %Y') }}</p>
+</section>
+{% endblock %}

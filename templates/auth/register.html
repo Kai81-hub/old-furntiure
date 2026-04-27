@@ -1,0 +1,14 @@
+{% extends "base_auth.html" %}
+{% block content %}
+<h1>Create account</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <label>Full name {{ form.full_name(class_="input") }}</label>
+  <label>Email {{ form.email(class_="input") }}</label>
+  <label>Phone {{ form.phone(class_="input") }}</label>
+  <label>Password {{ form.password(class_="input") }}</label>
+  <label>Confirm {{ form.confirm(class_="input") }}</label>
+  {{ form.submit(class_="btn btn-primary block") }}
+</form>
+<div class="auth-links"><a href="{{ url_for('auth.login') }}">Already have an account?</a></div>
+{% endblock %}

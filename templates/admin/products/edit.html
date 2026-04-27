@@ -1,0 +1,40 @@
+{% extends "base_admin.html" %}
+{% block heading %}{{ 'Edit' if product else 'New' }} product{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="form grid-2">
+  {{ form.hidden_tag() }}
+  <label>Name {{ form.name(class_="input") }}</label>
+  <label>SKU {{ form.sku(class_="input") }}</label>
+  <label>Category {{ form.category_id(class_="input") }}</label>
+  <label>Availability {{ form.availability(class_="input") }}</label>
+  <label>Price {{ form.price(class_="input") }}</label>
+  <label>MRP {{ form.mrp(class_="input") }}</label>
+  <label>Material {{ form.material(class_="input") }}</label>
+  <label>Dimensions {{ form.dimensions(class_="input") }}</label>
+  <label>Color {{ form.color(class_="input") }}</label>
+  <label class="span-2">Short description {{ form.short_description(class_="input") }}</label>
+  <label class="span-2">Description {{ form.description(class_="input", rows=6) }}</label>
+  <label class="row">{{ form.is_featured() }} Featured</label>
+  <label class="row">{{ form.is_active() }} Active</label>
+  <label class="span-2">Add images {{ form.images(class_="input") }}</label>
+  <div class="span-2">
+    {{ form.submit(class_="btn btn-primary") }}
+    <a class="btn btn-ghost" href="{{ url_for('admin.products') }}">Cancel</a>
+  </div>
+</form>
+
+{% if product and product.images %}
+  <h3>Existing images</h3>
+  <div class="img-grid">
+    {% for img in product.images %}
+      <div class="img-tile">
+        <img src="{{ url_for('uploaded_file', filename=img.filename) }}" alt=""/>
+        <form method="post" action="{{ url_for('admin.product_image_delete', img_id=img.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button class="link danger">Remove</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

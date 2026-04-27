@@ -1,0 +1,24 @@
+{% extends "base_admin.html" %}
+{% block heading %}Staff{% endblock %}
+{% block content %}
+<a class="btn btn-primary" href="{{ url_for('admin.staff_new') }}">+ New staff</a>
+<table class="data">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th></th></tr></thead>
+  <tbody>
+  {% for u in items %}
+    <tr>
+      <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+      <td>{{ 'Yes' if u.is_active else 'No' }}</td>
+      <td>
+        {% if not u.is_owner %}
+        <form method="post" action="{{ url_for('admin.staff_toggle', uid=u.id) }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button class="link">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

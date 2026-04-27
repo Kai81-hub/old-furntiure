@@ -1,0 +1,28 @@
+{% extends "base_admin.html" %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat"><span>Products</span><strong>{{ stats.products }}</strong></div>
+  <div class="stat"><span>Categories</span><strong>{{ stats.categories }}</strong></div>
+  <div class="stat"><span>New Orders</span><strong>{{ stats.orders_new }}</strong></div>
+  <div class="stat"><span>Total Orders</span><strong>{{ stats.orders_total }}</strong></div>
+  <div class="stat"><span>Customers</span><strong>{{ stats.customers }}</strong></div>
+  <div class="stat"><span>Pending Returns</span><strong>{{ stats.returns_pending }}</strong></div>
+  <div class="stat wide"><span>Revenue (30d)</span><strong>₹{{ '{:,.0f}'.format(stats.revenue_30d or 0) }}</strong></div>
+</div>
+<h2>Recent orders</h2>
+<table class="data">
+  <thead><tr><th>Code</th><th>Customer</th><th>Status</th><th>Total</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+  {% for o in recent_orders %}
+    <tr>
+      <td>{{ o.code }}</td><td>{{ o.customer_name }}</td>
+      <td><span class="pill">{{ o.status }}</span></td>
+      <td>₹{{ '{:,.0f}'.format(o.total or 0) }}</td>
+      <td>{{ o.created_at.strftime('%d %b %H:%M') }}</td>
+      <td><a href="{{ url_for('admin.order_detail', oid=o.id) }}">Open</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

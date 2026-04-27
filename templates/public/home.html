@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Premium Furniture · Visakhapatnam</span>
+      <h1>Heritage craft.<br/>Modern living.</h1>
+      <p>Discover handcrafted sofas, beds, dining sets, and wardrobes from SLA — Visakhapatnam's trusted furniture showroom for two generations.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ url_for('public.products') }}">Browse catalog</a>
+        <a class="btn btn-outline" target="_blank" rel="noopener"
+           href="https://wa.me/{{ settings.whatsapp_number|replace('+','')|replace(' ','') }}?text=Hello%20SLA%2C%20I%27d%20like%20to%20visit%20the%20showroom">
+          Chat on WhatsApp
+        </a>
+      </div>
+      <ul class="hero-trust">
+        <li>★ 4.9 Local rating</li><li>Vizag same/next-day delivery</li><li>DTDC across India</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card hero-card-1"></div>
+      <div class="hero-card hero-card-2"></div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Shop by category</h2>
+    <a href="{{ url_for('public.products') }}">View all →</a>
+  </div>
+  <div class="cat-grid">
+    {% for c in categories %}
+      <a class="cat-card" href="{{ url_for('public.products', category=c.slug) }}">
+        <div class="cat-thumb">
+          {% if c.image %}<img src="{{ url_for('uploaded_file', filename=c.image) }}" alt="{{ c.name }}"/>
+          {% else %}<div class="ph"></div>{% endif %}
+        </div>
+        <div class="cat-name">{{ c.name }}</div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head"><h2>Featured pieces</h2></div>
+  <div class="prod-grid">
+    {% for p in featured %}
+      {% include "public/_product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="why">
+  <div class="container why-grid">
+    <div><h3>Crafted to last</h3><p>Solid teak, rosewood, and sheesham finished by master artisans.</p></div>
+    <div><h3>Vizag delivery</h3><p>Same / next-day local delivery from our showroom.</p></div>
+    <div><h3>India-wide</h3><p>Outside Vizag we ship via DTDC with full tracking.</p></div>
+    <div><h3>WhatsApp-first service</h3><p>Quick replies, custom quotes, after-sales support.</p></div>
+  </div>
+</section>
+
+<section class="container section testimonial-row">
+  <h2>From our customers</h2>
+  <div class="testimonials">
+    <blockquote>“Beautiful teak sofa, exactly as shown. Delivered the next day in Vizag.” <cite>— Anjali R.</cite></blockquote>
+    <blockquote>“The owner personally helped us choose. Premium experience.” <cite>— Suresh K.</cite></blockquote>
+    <blockquote>“Excellent finish on the rosewood bed. Worth every rupee.” <cite>— Lakshmi M.</cite></blockquote>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <h2>Visit our showroom in Visakhapatnam</h2>
+    <p>{{ settings.address }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{{ url_for('public.contact') }}">Get directions</a>
+      <a class="btn btn-outline" href="tel:{{ settings.phone_number }}">Call now</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

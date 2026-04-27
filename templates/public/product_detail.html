@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · {{ BRAND_NAME }}{% endblock %}
+{% block description %}{{ product.short_description or product.description or product.name }}{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.name }}",
+  "description": {{ (product.short_description or product.description or product.name) | tojson }},
+  "sku": "{{ product.sku or product.id }}",
+  "brand": { "@type": "Brand", "name": "{{ BRAND_NAME }}" },
+  "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "{{ product.price }}", "availability": "https://schema.org/InStock" }
+}
+</script>
+{% endblock %}
+{% block content %}
+<section class="container section product-page">
+  <nav class="crumbs"><a href="{{ url_for('public.products') }}">Products</a> / <span>{{ product.name }}</span></nav>
+  <div class="product-grid">
+    <div class="gallery">
+      {% if product.images %}
+        <div class="gallery-main">
+          <img id="galleryMain" src="{{ url_for('uploaded_file', filename=product.images[0].filename) }}" alt="{{ product.name }}"/>
+        </div>
+        <div class="gallery-thumbs">
+          {% for img in product.images %}
+            <img class="gallery-thumb" src="{{ url_for('uploaded_file', filename=img.filename) }}" alt="" data-src="{{ url_for('uploaded_file', filename=img.filename) }}"/>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="gallery-main"><div class="ph big"></div></div>
+      {% endif %}
+    </div>
+    <div class="product-info">
+      <h1>{{ product.name }}</h1>
+      <div class="price">₹{{ '{:,.0f}'.format(product.price) }}{% if product.mrp and product.mrp > product.price %} <s>₹{{ '{:,.0f}'.format(product.mrp) }}</s>{% endif %}</div>
+      <p class="muted">{{ product.short_description or '' }}</p>
+      <ul class="spec-list">
+        {% if product.material %}<li><strong>Material:</strong> {{ product.material }}</li>{% endif %}
+        {% if product.dimensions %}<li><strong>Dimensions:</strong> {{ product.dimensions }}</li>{% endif %}
+        {% if product.color %}<li><strong>Color:</strong> {{ product.color }}</li>{% endif %}
+        <li><strong>Availability:</strong> {{ product.availability }}</li>
+        {% if product.category %}<li><strong>Category:</strong> {{ product.category.name }}</li>{% endif %}
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="{{ wa_url }}">WhatsApp order</a>
+        <a class="btn btn-outline" href="tel:{{ settings.phone_number }}">Call now</a>
+      </div>
+      <details class="inquiry">
+        <summary>Request a quote / inquiry</summary>
+        <form method="post" action="{{ url_for('api.inquiry', product_id=product.id) }}" class="form">
+          {{ inquiry_form.hidden_tag() }}
+          <label>Name {{ inquiry_form.name(class_="input") }}</label>
+          <label>Phone {{ inquiry_form.phone(class_="input") }}</label>
+          <label>Email {{ inquiry_form.email(class_="input") }}</label>
+          <label>Pincode {{ inquiry_form.pincode(class_="input") }}</label>
+          <label>Notes {{ inquiry_form.notes(class_="input", rows=3) }}</label>
+          {{ inquiry_form.submit(class_="btn btn-primary") }}
+        </form>
+      </details>
+      {% if product.description %}
+        <div class="long-desc"><h3>About this piece</h3><p>{{ product.description }}</p></div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related %}
+    <div class="section">
+      <h2>You may also like</h2>
+      <div class="prod-grid">
+        {% for p in related %}{% include "public/_product_card.html" %}{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>{% endblock %}
